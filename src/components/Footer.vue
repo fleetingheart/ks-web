@@ -24,9 +24,9 @@
                     </button>
                 </div>
                 <p class="leading-5 mt-2">
-                    © 2007-2024
+                    © 2007-2027
                     <a href="mailto:staff@katawa-shoujo.com">Four Leaf Studios</a><br>
-                    © 2024
+                    © 2027
                     <a href="https://fhs.sh">Fleeting Heartbeat Studios</a> and contributors<br>
                     The code is available under the <a href="https://codeberg.org/fhs/ks-web/src/branch/main/LICENSE">MIT
                         License</a>
