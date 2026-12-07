@@ -93,7 +93,7 @@
             <div class="p-1 text-[0.90em] inline-grid grid-cols-3 gap-3">
                 <div v-for="artbook, k of commonData.artbooks" :key="k" class="flex flex-col items-center leading-5" id="artbook-dl">
                     <img
-                        :src="`/img/thumbnail/ab/${artbook.thumbnail}`"
+                        :src="`${base}img/thumbnail/ab/${artbook.thumbnail}`"
                         :alt="`${artbook.title} Thumbnail`"
                     >
                     <h2 class="mt-1">{{ artbook.title }}</h2>
@@ -114,7 +114,7 @@
             <div class="p-1 text-[0.90em] inline-grid grid-cols-3 gap-3">
                 <div v-for="wallpaper, k of commonData.wallpapers" :key="k" class="flex flex-col items-center leading-5">
                     <img
-                        :src="`/img/thumbnail/wp/${wallpaper.thumbnail}`"
+                        :src="`${base}img/thumbnail/wp/${wallpaper.thumbnail}`"
                         :alt="`${wallpaper.versions[0].split(' ')[0]} Wallpaper Thumbnail`"
                     >
                     <a
@@ -133,15 +133,15 @@
             <div class="flex flex-col gap-4">
                 <div>
                     <img src="/img/banner/ks_banner_small.jpg" :alt="`${t('downloads.small')} Banner`">
-                    <a href="/img/banner/ks_banner_small.jpg">{{ t('downloads.small') }} 88x31</a>
+                    <a :href="`${base}img/banner/ks_banner_small.jpg`">{{ t('downloads.small') }} 88x31</a>
                 </div>
                 <div>
                     <img src="/img/banner/ks_banner_medium.jpg" :alt="`${t('downloads.medium')} Banner`">
-                    <a href="/img/banner/ks_banner_medium.jpg">{{ t('downloads.medium') }} 200x40</a>
+                    <a :href="`${base}img/banner/ks_banner_medium.jpg`">{{ t('downloads.medium') }} 200x40</a>
                 </div>
                 <div>
                     <img src="/img/banner/ks_banner.jpg" :alt="`${t('downloads.standard')} Banner`">
-                    <a href="/img/banner/ks_banner.jpg">{{ t('downloads.standard') }} 468x60</a>
+                    <a :href="`${base}img/banner/ks_banner.jpg`">{{ t('downloads.standard') }} 468x60</a>
                 </div>
             </div>
         </div>
@@ -175,6 +175,7 @@ import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
+const base = import.meta.env.BASE_URL;
 const isContentWarningShown = ref(false);
 const userConsent = ref(false);
 const contentWarningLink = ref("");

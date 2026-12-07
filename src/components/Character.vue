@@ -7,7 +7,7 @@
         <div class="separator"></div>
         <div class="flex flex-row gap-1">
             <div class="flex-none">
-                <img class="w-[180px]" :src="`/img/char/char_${character}.webp`" :alt="t(`chardata.${character}.name`)">
+                <img class="w-[180px]" :src="`${base}img/char/char_${character}.webp`" :alt="t(`chardata.${character}.name`)">
             </div>
             <div class="character-detail ks-pagetext">
                 <div v-if="isDetailed">
@@ -32,6 +32,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
 const { t } = useI18n();
+const base = import.meta.env.BASE_URL;
 
 type Props = {
     character: 'hisao' | 'emi' | 'rin' | 'shizune' | 'misha' | 'hanako' | 'lilly' | 'kenji' | 'nurse' | 'muto' | 'yuuko'

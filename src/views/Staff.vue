@@ -1,22 +1,23 @@
 <template>
     <div id="about" class="pageview">
-        <viewer :images="['/img/concept.webp']">
+        <viewer :images="[conceptImage]">
             <div class="hidden">
                 <img
                     id="concept-img-viewer"
-                    src="/img/concept.webp"
-                    key="/img/concept.webp"
+                    :src="conceptImage"
                 />
             </div>
         </viewer>
-        <div class="ks-pagetext" v-html="t('staff.content')"></div>
+        <div class="ks-pagetext" v-html="staffContent"></div>
     </div>
 </template>
 
 <script setup lang="ts">
-import { watch, nextTick, onMounted } from 'vue';
+import { computed, watch, nextTick, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 const { t, locale } = useI18n();
+const conceptImage = `${import.meta.env.BASE_URL}img/concept.webp`;
+const staffContent = computed(() => t('staff.content').replace('src="/img/concept.webp"', `src="${conceptImage}"`));
 
 function addSeparators() {
     document.querySelectorAll('.ks-pagetext > h1, h2, h3').forEach((el: HTMLHeadingElement) => {

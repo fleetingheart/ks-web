@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  pages: read
 
 concurrency:
   group: pages-${{ github.ref }}
@@ -24,12 +25,22 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.4.4'
+      - uses: actions/configure-pages@v6
+        if: github.ref == 'refs/heads/main'
+        id: pages
       - run: bun install --frozen-lockfile
-      - run: bun run build
+      - run: bun run build --base "$PAGES_BASE_PATH/"
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          VITE_SITE_ORIGIN: ${{ steps.pages.outputs.origin }}
       - name: Add static entry points for Vue Router
         shell: bash
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: |
-          cp dist/404/notfound.html dist/404.html
+          sed -e "s|href='../'|href='$PAGES_BASE_PATH/'|" \
+              -e "s|src=\"rin.jpeg\"|src=\"$PAGES_BASE_PATH/404/rin.jpeg\"|" \
+              dist/404/notfound.html > dist/404.html
           for route in characters about download samples staff pxt the_answer secret/santa secret/santa12 secret/paritytime; do
             mkdir -p "dist/$route"
             cp dist/index.html "dist/$route/index.html"
